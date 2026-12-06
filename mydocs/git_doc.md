@@ -191,3 +191,16 @@ git show <hash>
 # Voir la carte graphique des branches et des liens (HEAD, origin, upstream)
 git log -n 5 --oneline --graph --decorate
 ```
+
+---
+
+## 12. Qu'est-ce qu'une Pull Request (PR) ?
+Une **Pull Request (PR)** (« demande de fusion ») permet de proposer des modifications réalisées sur une branche ou un fork afin qu'elles soient relues, commentées, puis intégrées (`Merge`) dans la branche principale d'un projet.
+
+### Flux d'une contribution Open Source :
+1. **Forker** le dépôt officiel sur son compte (`origin`).
+2. **Créer une branche dédiée** (`git checkout -b fix/ma-correction`) et pousser ses commits (`git push -u origin fix/ma-correction`).
+3. **Ouvrir une Pull Request** sur GitHub vers le dépôt officiel (`upstream`).
+4. **Relecture & Fusion :** Le mainteneur examine le code et clique sur **Merge** (accepter) ou **Close** (refuser).
+
+> **Note importante :** Ne jamais ouvrir de Pull Request vers l'auteur du cours pour ses fichiers personnels de suivi (comme `PROGRESS.md` sur la branche `my-progress`).
