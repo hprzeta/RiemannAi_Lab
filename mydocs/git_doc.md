@@ -123,3 +123,22 @@ GitHub n'accepte plus les mots de passe classiques lors d'un `git push`. L'outil
    ```bash
    gh auth status
    ```
+
+---
+
+## 9. Créer, renommer et décrire un dépôt via `gh` CLI
+Plutôt que de passer par l'interface web de GitHub, `gh` permet de gérer le dépôt directement depuis le terminal :
+
+```bash
+# Créer un dépôt public sur GitHub et pousser le dossier actuel
+gh repo create nom_du_depot --public --source=. --remote=origin --push
+
+# Renommer un dépôt existant sur GitHub
+gh repo rename NouveauNom --repo hprzeta/AncienNom --yes
+
+# Modifier la description du dépôt sur GitHub
+gh repo edit hprzeta/NouveauNom --description "Ma nouvelle description"
+
+# Mettre à jour l'adresse distante (origin) en local après un renommage
+git remote set-url origin "https://github.com""/hprzeta/NouveauNom.git"
+```
