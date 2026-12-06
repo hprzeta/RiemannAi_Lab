@@ -100,3 +100,26 @@ git checkout -b nom-de-la-branche
 git checkout main
 git merge nom-de-la-branche
 ```
+
+---
+
+## 8. Authentification GitHub sur un nouveau PC (`gh` CLI)
+GitHub n'accepte plus les mots de passe classiques lors d'un `git push`. L'outil officiel **GitHub CLI (`gh`)** permet de connecter le PC via le navigateur en 4 étapes :
+
+1. **Installer `gh` et lancer la connexion :**
+   ```bash
+   sudo apt update && sudo apt install -y gh
+   gh auth login
+   ```
+2. **Répondre aux questions dans le terminal :**
+   * *Account :* `GitHub.com`
+   * *Protocol :* `HTTPS`
+   * *Authenticate Git with your GitHub credentials?* `Yes`
+   * *Method :* `Login with a web browser`
+3. **Valider dans le navigateur :**
+   * Copier le **code à 8 caractères** affiché dans le terminal.
+   * Ouvrir `https://github.com`, cliquer sur **Continue**, coller le code et cliquer sur **Authorize github**.
+4. **Vérifier le statut de connexion :**
+   ```bash
+   gh auth status
+   ```
