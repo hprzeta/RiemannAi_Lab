@@ -142,3 +142,52 @@ gh repo edit hprzeta/NouveauNom --description "Ma nouvelle description"
 # Mettre à jour l'adresse distante (origin) en local après un renommage
 git remote set-url origin "https://github.com""/hprzeta/NouveauNom.git"
 ```
+
+---
+
+## 10. Travailler avec un Fork (`origin` vs `upstream`)
+Un **Fork** crée une copie d'un dépôt externe sur son propre compte GitHub tout en conservant un lien vers l'auteur original. Chaque dépôt local reste totalement indépendant.
+
+* **`origin`** : Ton fork personnel (`hprzeta/...`) — où tu envoies tes commits (`git push`).
+* **`upstream`** : Le dépôt de l'auteur (`rohitg00/...`) — depuis lequel tu récupères les mises à jour.
+
+```bash
+# 1. Forker et cloner un dépôt en une seule commande
+gh repo fork rohitg00/ai-engineering-from-scratch --clone
+
+# (Ou si le dossier est déjà cloné en local, le relier au fork)
+gh repo fork --remote=true
+
+# 2. Créer sa branche de travail personnelle et la pousser sur son fork
+cd ~/ai-engineering-from-scratch
+git checkout -b my-progress
+git push -u origin my-progress
+
+# 3. Récupérer les mises à jour de l'auteur dans sa branche main
+git checkout main
+git pull upstream main
+```
+
+---
+
+## 11. Commandes d'inspection en local (voir ce qui se passe)
+
+```bash
+# Voir les lignes exactes ajoutées/supprimées avant de faire "git add"
+git diff
+
+# Voir toutes les branches locales, la branche active (*) et leur lien distant
+git branch -vv
+
+# Voir les derniers commits avec la liste des fichiers modifiés
+git log -n 5 --stat
+
+# Voir le détail ligne par ligne (le diff) des commits passés
+git log -p
+
+# Voir le détail complet d'un commit précis (via son code hash)
+git show <hash>
+
+# Voir la carte graphique des branches et des liens (HEAD, origin, upstream)
+git log -n 5 --oneline --graph --decorate
+```
