@@ -1,0 +1,18 @@
+# Binaire Rust compilé (4.3MB)
+myexos/01-dev-env/hello
+*.exe
+
+# Fichiers JavaScript générés par TypeScript
+*.js
+
+# Caches Python
+__pycache__/
+*.pyc
+
+# Modèles et checkpoints IA (leçon Git & Collaboration)
+*.pt
+*.pth
+*.safetensors
+
+# Fichiers temporaires d'éditeur (nano/vim)
+*.swp
