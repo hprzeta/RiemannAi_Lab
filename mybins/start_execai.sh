@@ -3,7 +3,7 @@
 # Dossier cible (par défaut 01-dev-env si aucun argument n'est donné)
 EXO="${1:-01-dev-env}"
 SESSION="TESTAI_${EXO}"
-DIR="$HOME/projetai/myexos/$EXO"
+DIR="$HOME/RiemannAi_Lab/myexos/$EXO"
 
 # Vérifier que le dossier existe
 if [ ! -d "$DIR" ]; then
@@ -21,7 +21,7 @@ if [ $? != 0 ]; then
     # Panneau 1 : Python / IPython (runpy)
     tmux split-window -h -t "$SESSION":EXECAI -c "$DIR"
     tmux select-pane -t "$SESSION":EXECAI.1 -T "runpy"
-    tmux send-keys -t "$SESSION":EXECAI.1 "source ~/.venv/bin/activate && ipython" C-m
+    tmux send-keys -t "$SESSION":EXECAI.1 "source ~/RiemannAi_Lab/.venv/bin/activate && ipython" C-m
 
     # Panneau 2 : TypeScript (runts)
     tmux split-window -h -t "$SESSION":EXECAI -c "$DIR"

@@ -3,7 +3,7 @@
 # Dossier cible (par défaut 01-dev-env si aucun argument n'est donné)
 EXO="${1:-01-dev-env}"
 SESSION="COURSAI_${EXO}"
-DIR="$HOME/projetai/myexos/$EXO"
+DIR="$HOME/RiemannAi_Lab/myexos/$EXO"
 
 if [ ! -d "$DIR" ]; then
     echo "Erreur : Le dossier $DIR n'existe pas."
