@@ -1,6 +1,6 @@
 # Guide Git & GitHub — Mémo de travail
 
-Ce document résume les commandes essentielles pour sauvegarder, synchroniser et partager le projet `projetai` entre plusieurs ordinateurs.
+Ce document résume les commandes essentielles pour sauvegarder, synchroniser et partager le projet `RiemannAi_Lab` entre plusieurs ordinateurs.
 
 ---
 
@@ -19,7 +19,7 @@ git config --global --list
 ---
 
 ## 2. Initialiser un nouveau dépôt local
-À exécuter une seule fois à la racine du projet (`~/projetai`).
+À exécuter une seule fois à la racine du projet (`~/RiemannAi_Lab`).
 
 ```bash
 git init                 # Crée le dossier caché .git
@@ -36,6 +36,7 @@ Le fichier `.gitignore` à la racine empêche Git de suivre les fichiers compil�
   * `*.js` (fichiers compilés TypeScript)
   * `*.swp` (fichiers temporaires d'éditeur nano/vim)
   * `__pycache__/` (cache Python)
+  * `.venv/` (environnement Python, propre à chaque PC)
   * `*.pt`, `*.pth`, `*.safetensors` (modèles IA)
 
 ```bash
@@ -50,7 +51,7 @@ git rm --cached nom_du_fichier
 | Étape | Commande | Portée | Action |
 | :--- | :--- | :--- | :--- |
 | **1. Vérifier** | `git status` | Local | Affiche les fichiers modifiés (rouge) et prêts (vert). |
-| **2. Préparer** | `git add .` | Local | Ajoute tous les fichiers modifiés dans la zone de préparation (*Staging*). |
+| **2. Préparer** | `git add fichier1 fichier2` | Local | Ajoute les fichiers nommés dans la zone de préparation (*Staging*). `git add .` prend tout : à éviter sur un dépôt public. |
 | **3. Sauvegarder** | `git commit -m "Message"` | Local | Crée un point de sauvegarde (*snapshot*) dans l'historique `.git`. |
 | **4. Envoyer** | `git push` | Distant | Envoie les commits locaux vers GitHub. |
 
@@ -61,7 +62,7 @@ Après avoir créé un dépôt vide sur GitHub :
 
 ```bash
 # Ajouter l'adresse du dépôt distant (raccourci "origin")
-git remote add origin https://github.com
+git remote add origin https://github.com/hprzeta/RiemannAi_Lab.git
 
 # Vérifier le lien distant
 git remote -v
@@ -76,10 +77,10 @@ git push -u origin main
 
 ```bash
 # 1. Récupérer le projet pour la première fois sur un nouveau PC
-git clone https://github.com
+git clone https://github.com/hprzeta/RiemannAi_Lab.git
 
 # 2. Mettre à jour son dossier local avant de recommencer à coder
-git pull
+git pull --ff-only
 ```
 
 ---
@@ -118,7 +119,7 @@ GitHub n'accepte plus les mots de passe classiques lors d'un `git push`. L'outil
    * *Method :* `Login with a web browser`
 3. **Valider dans le navigateur :**
    * Copier le **code à 8 caractères** affiché dans le terminal.
-   * Ouvrir `https://github.com`, cliquer sur **Continue**, coller le code et cliquer sur **Authorize github**.
+   * Ouvrir `https://github.com/login/device`, cliquer sur **Continue**, coller le code et cliquer sur **Authorize github**.
 4. **Vérifier le statut de connexion :**
    ```bash
    gh auth status
@@ -140,7 +141,7 @@ gh repo rename NouveauNom --repo hprzeta/AncienNom --yes
 gh repo edit hprzeta/NouveauNom --description "Ma nouvelle description"
 
 # Mettre à jour l'adresse distante (origin) en local après un renommage
-git remote set-url origin "https://github.com""/hprzeta/NouveauNom.git"
+git remote set-url origin https://github.com/hprzeta/NouveauNom.git
 ```
 
 ---
@@ -165,7 +166,12 @@ git push -u origin my-progress
 
 # 3. Récupérer les mises à jour de l'auteur dans sa branche main
 git checkout main
-git pull upstream main
+git pull --ff-only upstream main
+git push origin main
+
+# 4. Les reporter dans sa branche de travail
+git checkout my-progress
+git merge main
 ```
 
 ---
@@ -204,3 +210,55 @@ Une **Pull Request (PR)** (« demande de fusion ») permet de proposer des modif
 4. **Relecture & Fusion :** Le mainteneur examine le code et clique sur **Merge** (accepter) ou **Close** (refuser).
 
 > **Note importante :** Ne jamais ouvrir de Pull Request vers l'auteur du cours pour ses fichiers personnels de suivi (comme `PROGRESS.md` sur la branche `my-progress`).
+
+---
+
+## 13. Routine à deux PC (travail / perso)
+
+| Moment | Commande | Pourquoi |
+| :--- | :--- | :--- |
+| En arrivant | `git pull --ff-only` | Récupère le travail fait sur l'autre PC. |
+| En travaillant | `git status` puis `git diff` | Relire avant d'enregistrer. |
+| STOP | relire la liste des fichiers | Rien de secret, rien de l'employeur. |
+| En partant | `git add`, `git commit`, `git push` | Sans `push`, l'autre PC ne reçoit rien. |
+
+* **Deux dépôts :** `~/RiemannAi_Lab` (branche `main`) et `~/ai-engineering-from-scratch` (branche `my-progress`).
+* **Côte à côte**, jamais un clone dans un autre (sauf s'il est ignoré, ou en sous-module).
+* **Git ne transporte pas** `.venv`, `~/.bashrc`, `~/Modelfile`.
+* Si `requirements.txt` a changé : `uv pip install --python .venv/bin/python -r requirements.txt`.
+
+---
+
+## 14. Lire l'état du dépôt
+
+```bash
+git status --short   # M = modifié, ?? = nouveau fichier non suivi
+git status -sb       # ajoute la branche et son avance ou son retard
+git fetch            # interroge GitHub sans modifier tes fichiers
+git check-ignore -v chemin   # dit quelle règle ignore ce fichier
+```
+
+| Message | Sens | Action |
+| :--- | :--- | :--- |
+| `ahead 1` / `devant 1` | 1 commit local non envoyé | `git push` |
+| `behind 1` / `derrière 1` | 1 commit sur GitHub non reçu | `git pull --ff-only` |
+| `Fast-forward` | mise à jour sans conflit | rien |
+| `pull` refusé | les deux côtés ont avancé, ou un fichier gêne | ne rien forcer, lire le message |
+
+---
+
+## 15. Revenir en arrière
+
+```bash
+git restore --staged fichier   # retire du staging, garde les modifications
+git restore fichier            # ATTENTION : efface les modifications non commitées
+git revert <hash>              # annule un commit par un nouveau commit
+```
+
+**Jamais `git push --force`** sur ce projet.
+
+Un secret publié reste dans l'historique : il faut le **révoquer**, le supprimer du fichier ne suffit pas.
+
+---
+
+*Mis à jour le 08/12/2026 — 264 lignes.*
