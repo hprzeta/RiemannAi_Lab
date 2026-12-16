@@ -17,3 +17,4 @@ __pycache__/
 # Fichiers temporaires d'éditeur (nano/vim)
 *.swp
 .venv/
+venv-train/
