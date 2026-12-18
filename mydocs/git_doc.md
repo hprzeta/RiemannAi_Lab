@@ -222,7 +222,8 @@ Une **Pull Request (PR)** (« demande de fusion ») permet de proposer des modif
 | STOP | relire la liste des fichiers | Rien de secret, rien de l'employeur. |
 | En partant | `git add`, `git commit`, `git push` | Sans `push`, l'autre PC ne reçoit rien. |
 
-* **Deux dépôts :** `~/RiemannAi_Lab` (branche `main`) et `~/ai-engineering-from-scratch` (branche `my-progress`).
+* **Deux dépôts, une branche de travail chacun, la même sur les 2 PC :** `~/RiemannAi_Lab` sur `main`, `~/ai-engineering-from-scratch` sur `my-progress`.
+* **Vérifier d'un coup d'œil :** `git -C ~/RiemannAi_Lab branch --show-current && git -C ~/ai-engineering-from-scratch branch --show-current` (attendu : `main`, puis `my-progress`).
 * **Côte à côte**, jamais un clone dans un autre (sauf s'il est ignoré, ou en sous-module).
 * **Git ne transporte pas** `.venv`, `~/.bashrc`, `~/Modelfile`.
 * Si `requirements.txt` a changé : `uv pip install --python .venv/bin/python -r requirements.txt`.
@@ -261,4 +262,71 @@ Un secret publié reste dans l'historique : il faut le **révoquer**, le supprim
 
 ---
 
-*Mis à jour le 08/12/2026 — 264 lignes.*
+## 16. Les deux PC ne montrent pas la même chose : que faire ?
+
+Cas vécu (18/12/2026) : le PC du travail était sur la branche `train/ai-env`, 2 commits devant `main`, alors que PC1 était sur `main`. Aucun travail perdu : les deux côtés étaient sur GitHub, mais l'un ne l'avait pas encore reçu.
+
+| Étape | Commande | Ce qu'elle montre |
+| :--- | :--- | :--- |
+| 1. Sur quelle branche suis-je ? | `git branch --show-current` | la branche active |
+| 2. Interroger GitHub (ne modifie rien) | `git fetch` | met à jour la connaissance des branches distantes |
+| 3. Voir l'écart | `git log --oneline main..origin/autre-branche` | les commits que `main` n'a pas |
+| 4. Comparer les fichiers | `git diff main origin/autre-branche --stat` | les fichiers concernés |
+| 5. Décider | voir ci-dessous | |
+
+**Aligner `main` sur l'autre branche, sans conflit.** C'est possible quand `main` n'a rien de plus (avance simple, *fast-forward*) :
+
+```bash
+git status --short                         # doit être vide
+git fetch
+git merge --ff-only origin/autre-branche   # refuse s'il y aurait un conflit
+git push origin main                       # STOP : « go push » avant
+```
+
+Puis sur l'autre PC :
+
+```bash
+git status --short                         # doit être vide
+git checkout main
+git pull --ff-only
+```
+
+Si `--ff-only` refuse, **ne rien forcer** : les deux branches ont chacune des commits propres, il faut lire le message et décider.
+
+---
+
+## 17. Branches : règle simple
+
+* **Une seule branche de travail par dépôt**, la même sur les 2 PC (voir section 13).
+* **Une branche à part** seulement pour une expérience risquée (l'entraînement, par exemple). Quand elle est finie : fusion dans `main`, puis les deux PC reviennent sur `main`.
+* Une branche déjà fusionnée peut rester sur GitHub sans gêner. Ne rien supprimer sans y avoir réfléchi.
+* **Avant de commencer à travailler** : `branch --show-current`. Le piège : croire être sur `main` alors qu'on est ailleurs.
+
+---
+
+## 18. Identité Git : la même sur les 2 PC
+
+Chaque PC a son propre `~/.gitconfig`. Les commits du 08/12 (PC1) et du 16/12 (travail) portaient donc deux adresses e-mail différentes. Ce n'est pas bloquant, mais l'historique devient incohérent.
+
+```bash
+git config --global user.name
+git config --global user.email    # à comparer entre les 2 PC
+```
+
+Pour aligner : section 1. L'adresse choisie est publique dans l'historique d'un dépôt public.
+
+---
+
+## 19. Aide-mémoire : avant de partir / en arrivant
+
+| En arrivant | En partant |
+| :--- | :--- |
+| `git -C ~/RiemannAi_Lab pull --ff-only` | `git -C ~/RiemannAi_Lab status -sb` |
+| `git -C ~/ai-engineering-from-scratch pull --ff-only` | `git -C ~/ai-engineering-from-scratch status -sb` |
+| Si `requirements.txt` a changé : `uv pip install --python .venv/bin/python -r requirements.txt` | Si des fichiers restent : `git add` (fichiers nommés), `commit`, `push` |
+
+Lecture de `status -sb` : `## main...origin/main` seul = tout est synchronisé ; `ahead` / `devant` = à envoyer ; `behind` / `derrière` = à récupérer ; une ligne `M` ou `??` = fichier non enregistré.
+
+---
+
+*Mis à jour le 18/12/2026 — 332 lignes.*
