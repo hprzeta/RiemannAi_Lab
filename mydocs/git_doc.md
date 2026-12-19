@@ -32,7 +32,7 @@ git branch -M main       # Renomme la branche principale en "main"
 Le fichier `.gitignore` à la racine empêche Git de suivre les fichiers compilés, temporaires ou trop lourds.
 
 * **Exemples de règles :**
-  * `myexos/01-dev-env/hello` (binaire Rust)
+  * `myexos/00-dev-env/hello` (binaire Rust)
   * `*.js` (fichiers compilés TypeScript)
   * `*.swp` (fichiers temporaires d'éditeur nano/vim)
   * `__pycache__/` (cache Python)

@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Dossier cible (par défaut 01-dev-env si aucun argument n'est donné)
-EXO="${1:-01-dev-env}"
+# Dossier cible (par défaut 00-dev-env si aucun argument n'est donné)
+EXO="${1:-00-dev-env}"
 SESSION="TESTAI_${EXO}"
 DIR="$HOME/RiemannAi_Lab/myexos/$EXO"
 

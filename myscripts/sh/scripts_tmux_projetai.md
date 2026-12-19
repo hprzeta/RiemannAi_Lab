@@ -11,8 +11,8 @@ Ouvre une session `tmux` nommée `COURSAI_<dossier>` avec une fenêtre `EXOAI` d
 ```bash
 #!/bin/bash
 
-# Dossier cible (par défaut 01-dev-env si aucun argument n'est donné)
-EXO="\${1:-01-dev-env}"
+# Dossier cible (par défaut 00-dev-env si aucun argument n'est donné)
+EXO="\${1:-00-dev-env}"
 SESSION="COURSAI_\${EXO}"
 DIR="HOME/projetai/myexos/EXO"
 
@@ -67,8 +67,8 @@ Ouvre une session `tmux` nommée `TESTAI_<dossier>` avec une fenêtre `EXECAI` d
 ```bash
 #!/bin/bash
 
-# Dossier cible (par défaut 01-dev-env si aucun argument n'est donné)
-EXO="\${1:-01-dev-env}"
+# Dossier cible (par défaut 00-dev-env si aucun argument n'est donné)
+EXO="\${1:-00-dev-env}"
 SESSION="TESTAI_\${EXO}"
 DIR="HOME/projetai/myexos/EXO"
 
@@ -128,7 +128,7 @@ zetakill() {
     if [ "\$1" == "all" ]; then
         tmux kill-server 2>/dev/null && echo "Toutes les sessions tmux ont été fermées." || echo "Aucune session active."
     else
-        EXO="\${1:-01-dev-env}"
+        EXO="\${1:-00-dev-env}"
         tmux kill-session -t "COURSAI_\${EXO}" 2>/dev/null && echo "Session COURSAI_\${EXO} fermée."
         tmux kill-session -t "TESTAI_\${EXO}" 2>/dev/null && echo "Session TESTAI_\${EXO} fermée."
     fi
@@ -151,7 +151,7 @@ source ~/.bashrc
 
 | Commande | Action |
 | :--- | :--- |
-| `zetadevai` | Ouvre l'éditeur sur le dossier par défaut (`01-dev-env`) |
+| `zetadevai` | Ouvre l'éditeur sur le dossier par défaut (`00-dev-env`) |
 | `zetadevai 02-git` | Ouvre l'éditeur sur le dossier `02-git` |
 | `zetaexecai 02-git` | Ouvre les consoles d'exécution sur le dossier `02-git` |
 | `zetalist` | Liste les dossiers d'exercices et les sessions `tmux` actives |

@@ -1,5 +1,5 @@
 # Binaire Rust compilé (4.3MB)
-myexos/01-dev-env/hello
+myexos/00-dev-env/hello
 *.exe
 
 # Fichiers JavaScript générés par TypeScript

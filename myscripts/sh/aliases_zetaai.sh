@@ -15,7 +15,7 @@ zetaailist() {
 
 # Ne ferme que les sessions IA, jamais les autres sessions tmux
 zetaaikill() {
-    local exo="${1:-01-dev-env}" motif s n=0
+    local exo="${1:-00-dev-env}" motif s n=0
     if [ "$exo" = "all" ]; then motif='^(COURSAI|TESTAI)_'; else motif="^(COURSAI|TESTAI)_${exo}\$"; fi
     for s in $(tmux ls -F '#S' 2>/dev/null | grep -E "$motif"); do
         tmux kill-session -t "=$s" && echo "Session $s fermée." && n=$((n+1))
